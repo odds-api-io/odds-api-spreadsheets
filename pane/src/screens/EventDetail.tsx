@@ -7,7 +7,7 @@ import { bestPricesFromOdds, movementsTable, type ApiEvent, type ApiMovements, t
 import { client, lastEventId, settings, toast } from '../state'
 import { Badge, BottomSheet, Button, EmptyState, ErrorState, SearchList, Segmented, Skeleton, Sparkline } from '../ui/components'
 
-const MOVEMENT_BOOKS = ['Bet365', 'Betfair Exchange', 'DraftKings', 'FanDuel', 'William Hill', 'Unibet', '1xbet', 'Betano', 'BetMGM', 'Betway', 'Stake', 'Kambi']
+const MOVEMENT_BOOKS = ['Bet365', 'Betfair Exchange', 'FanDuel', 'William Hill', 'Unibet', '1xbet', 'Betano', 'BetMGM', 'Betway', 'Stake', 'Kambi']
 
 interface Loaded {
   source: 'summary' | 'odds'

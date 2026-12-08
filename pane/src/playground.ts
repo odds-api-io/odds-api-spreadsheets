@@ -45,7 +45,7 @@ export function shapeResponse(ep: Endpoint, json: any, source: string, query: Re
   return genericTable(json, name, source)
 }
 
-const POPULAR = ['Bet365', 'Unibet', 'William Hill', 'Betfair Exchange', 'DraftKings', 'FanDuel', '1xbet', 'Betano']
+const POPULAR = ['Bet365', 'Unibet', 'William Hill', 'Betfair Exchange', 'FanDuel', 'BetMGM', '1xbet', 'Betano']
 
 export const preferredBookmakers = (books: string[]) => [...POPULAR.filter((b) => books.includes(b)), ...books.filter((b) => !POPULAR.includes(b))]
 

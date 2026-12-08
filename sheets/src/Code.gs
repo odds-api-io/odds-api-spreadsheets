@@ -3,7 +3,7 @@ var REQUEST_CLIENT = 'sheets-formula';
 var CHUNK_NOTE_COL_GAP = 2;
 var FILTER_ICON_PX = 28;
 var NOT_SELECTIONS = { hdp: 1, label: 1, max: 1 };
-var POPULAR_BOOKMAKERS = ['Bet365', 'Unibet', 'William Hill', 'Betfair Exchange', 'DraftKings', 'FanDuel', '1xbet', 'Betano', 'BetMGM', 'Betway', 'Bwin', 'Stake'];
+var POPULAR_BOOKMAKERS = ['Bet365', 'Unibet', 'William Hill', 'Betfair Exchange', 'FanDuel', '1xbet', 'Betano', 'BetMGM', 'Betway', 'Bwin', 'Stake'];
 var NO_KEY = 'Add your API key: Extensions > Odds-API.io > Open';
 var NUMBER_FORMATS = { odds: '0.00', percent: '0.00%', datetime: 'yyyy-mm-dd hh:mm', id: '0', number: '0.##' };
 
