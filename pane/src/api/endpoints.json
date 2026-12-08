@@ -978,7 +978,7 @@
     "in": "query",
     "required": true,
     "description": "Comma-separated bookmaker names (max 8); spaces around names are ignored",
-    "example": "DraftKings"
+    "example": "BetRivers"
    },
    {
     "name": "markets",
