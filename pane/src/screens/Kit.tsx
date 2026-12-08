@@ -3,7 +3,7 @@ import { ApiError } from '../api/errors'
 import { settings, toast, updateSettings } from '../state'
 import { Badge, BottomSheet, Button, EmptyState, ErrorState, Field, ListRow, PlanGate, Progress, SearchList, Segmented, Skeleton, Sparkline } from '../ui/components'
 
-const books = ['Bet365', 'Unibet', 'William Hill', 'Betfair Exchange', '1xbet', 'Betano', 'DraftKings', 'FanDuel'].map((b) => ({ value: b, label: b }))
+const books = ['Bet365', 'Unibet', 'William Hill', 'Betfair Exchange', '1xbet', 'Betano', 'FanDuel', 'BetMGM'].map((b) => ({ value: b, label: b }))
 
 export function Kit() {
   const [seg, setSeg] = useState<'a' | 'b' | 'c'>('a')

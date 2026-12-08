@@ -915,7 +915,7 @@
     "in": "query",
     "required": true,
     "description": "Comma-separated list of bookmaker names (max 30)",
-    "example": "DraftKings,Kalshi"
+    "example": "FanDuel,Kalshi"
    }
   ]
  },
