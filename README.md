@@ -20,7 +20,7 @@ You need an Odds-API.io API key ([see plans](https://odds-api.io/pricing)). The 
 
 | Formula | Returns |
 | --- | --- |
-| `=ODDS(eventId, [market], [bookmaker], [refresh])` | One row per bookmaker, line and selection for an event |
+| `=ODDS(eventId, [market], [bookmaker], [refresh])` | One row per bookmaker, line and selection for an event. Exchanges and prediction markets add `lay`, `depth` and `lay_depth` columns |
 | `=ODDS_TABLE(sport, [league], [market], [refresh])` | Upcoming events with the best price per selection |
 
 Sheets caches formula results, so pass a cell you change as `refresh` (a checkbox works well) and change it to fetch new prices. Sheets does not allow `=NOW()` or `=RAND()` here. `ODDS_GET_ML`, `ODDS_GET_SPREAD` and `ODDS_GET_TOTALS` from version 1 keep working.

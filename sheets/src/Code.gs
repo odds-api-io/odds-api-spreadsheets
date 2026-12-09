@@ -2,7 +2,12 @@ var API_BASE = 'https://api.odds-api.io/v3';
 var REQUEST_CLIENT = 'sheets-formula';
 var CHUNK_NOTE_COL_GAP = 2;
 var FILTER_ICON_PX = 28;
-var NOT_SELECTIONS = { hdp: 1, label: 1, max: 1 };
+var LINE_FIELDS = { hdp: 1, label: 1, max: 1, limits: 1, orderBook: 1 };
+var EXCHANGE_FIELD = /^(lay|depth)[A-Z0-9]/;
+// Exchanges key Double Chance and label markets (correct score, HT/FT) lay/depth by position, not by selection name.
+var EXCHANGE_SIDE = { '1X': 'Home', '12': 'Draw', X2: 'Away', odds: 'Home' };
+var ODDS_HEADER = ['bookmaker', 'market', 'line', 'selection', 'odds', 'updated_at'];
+var EXCHANGE_HEADER = ['lay', 'depth', 'lay_depth'];
 var POPULAR_BOOKMAKERS = ['Bet365', 'Unibet', 'William Hill', 'Betfair Exchange', 'FanDuel', '1xbet', 'Betano', 'BetMGM', 'Betway', 'Bwin', 'Stake'];
 var NO_KEY = 'Add your API key: Extensions > Odds-API.io > Open';
 var NUMBER_FORMATS = { odds: '0.00', percent: '0.00%', datetime: 'yyyy-mm-dd hh:mm', id: '0', number: '0.##' };
@@ -183,6 +188,16 @@ function fetchJson_(path, params) {
   return { data: body };
 }
 
+function exchangeField_(line, prefix, sel) {
+  var keys = [prefix + sel.charAt(0).toUpperCase() + sel.slice(1)];
+  if (EXCHANGE_SIDE[sel]) keys.push(prefix + EXCHANGE_SIDE[sel]);
+  for (var i = 0; i < keys.length; i++) {
+    var v = line[keys[i]];
+    if (v !== undefined && v !== null && v !== '' && isFinite(Number(v))) return Number(v);
+  }
+  return '';
+}
+
 function oddsLines_(event, market, bookmaker) {
   var rows = [];
   var wantMarket = market ? String(market).toLowerCase() : '';
@@ -195,15 +210,25 @@ function oddsLines_(event, market, bookmaker) {
       (m.odds || []).forEach(function (line) {
         var hdp = line.hdp !== undefined && line.hdp !== null ? Number(line.hdp) : line.label || '';
         for (var sel in line) {
-          if (NOT_SELECTIONS[sel]) continue;
+          if (LINE_FIELDS[sel] || EXCHANGE_FIELD.test(sel)) continue;
+          if (line[sel] === null || line[sel] === '' || typeof line[sel] === 'object') continue;
           var price = Number(line[sel]);
           if (!isFinite(price)) continue;
-          rows.push([name, m.name, hdp, sel, price, m.updatedAt ? new Date(m.updatedAt) : '']);
+          rows.push([
+            name, m.name, hdp, sel, price, m.updatedAt ? new Date(m.updatedAt) : '',
+            exchangeField_(line, 'lay', sel), exchangeField_(line, 'depth', sel), exchangeField_(line, 'depthLay', sel),
+          ]);
         }
       });
     });
   }
   return rows;
+}
+
+function oddsOutput_(rows) {
+  var exchange = rows.some(function (r) { return r[6] !== '' || r[7] !== '' || r[8] !== ''; });
+  if (exchange) return [ODDS_HEADER.concat(EXCHANGE_HEADER)].concat(rows);
+  return [ODDS_HEADER].concat(rows.map(function (r) { return r.slice(0, ODDS_HEADER.length); }));
 }
 
 /**
@@ -212,7 +237,7 @@ function oddsLines_(event, market, bookmaker) {
  * @param {string} market Optional market name, for example "ML", "Spread" or "Totals".
  * @param {string} bookmaker Optional bookmaker name, for example "Bet365".
  * @param {any} refresh Optional cell you change (for example a checkbox) to fetch fresh odds.
- * @return Odds table with a header row.
+ * @return Odds table with a header row. Exchanges and prediction markets add lay, depth and lay_depth columns.
  * @customfunction
  */
 function ODDS(eventId, market, bookmaker, refresh) {
@@ -233,7 +258,7 @@ function ODDS(eventId, market, bookmaker, refresh) {
   if (res.error) return [[res.error]];
   var rows = oddsLines_(res.data, market, bookmaker);
   if (!rows.length) return [['Odds-API: no odds for these filters']];
-  return [['bookmaker', 'market', 'line', 'selection', 'odds', 'updated_at']].concat(rows);
+  return oddsOutput_(rows);
 }
 
 /**

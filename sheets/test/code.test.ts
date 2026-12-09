@@ -5,6 +5,7 @@ import odds from '../../pane/test/fixtures/odds.json'
 import events from '../../pane/test/fixtures/events.json'
 import summary from '../../pane/test/fixtures/summary.json'
 import selected from '../../pane/test/fixtures/selected.json'
+import exchange from '../../pane/test/fixtures/odds-exchange.json'
 
 const api = (url: string) => (url.includes('/bookmakers/selected') ? selected : odds)
 
@@ -89,6 +90,24 @@ describe('custom functions', () => {
   it('ODDS filters by bookmaker case-insensitively', () => {
     const out = load({ settings: JSON.stringify({ apiKey: 'k' }) }).ODDS(72221406, 'ML', '888sport')
     expect(out.slice(1).every((r: unknown[]) => r[0] === '888Sport')).toBe(true)
+  })
+  it('ODDS puts exchange lay prices and depth in their own columns, not in selections', () => {
+    const out = load({ settings: JSON.stringify({ apiKey: 'k' }) }, exchange).ODDS(74166068, '', 'Polymarket')
+    expect(out[0]).toEqual(['bookmaker', 'market', 'line', 'selection', 'odds', 'updated_at', 'lay', 'depth', 'lay_depth'])
+    expect(out.slice(1).every((r: unknown[]) => !/^(lay|depth)|^orderBook$/.test(String(r[3])))).toBe(true)
+    const home = out.find((r: unknown[]) => r[1] === 'ML' && r[3] === 'home')
+    expect([home[4], ...home.slice(6)]).toEqual([2.778, 2.857, 7818, 14387])
+  })
+  it('ODDS maps Double Chance and label markets to the positional exchange fields', () => {
+    const out = load({ settings: JSON.stringify({ apiKey: 'k' }) }, exchange).ODDS(74166068, '', 'Betfair Exchange')
+    const x2 = out.find((r: unknown[]) => r[1] === 'Double Chance' && r[3] === 'X2')
+    expect([x2[4], ...x2.slice(6)]).toEqual([1.55, 1.57, 747.89, 7349.3])
+    const htft = out.find((r: unknown[]) => r[1] === 'Half Time / Full Time' && r[2] === 'Away / Away')
+    expect([htft[3], htft[4], ...htft.slice(6)]).toEqual(['odds', 4.3, 4.4, 9.84, 149.25])
+  })
+  it('ODDS keeps six columns for sportsbooks', () => {
+    const out = load({ settings: JSON.stringify({ apiKey: 'k' }) }, exchange).ODDS(74166068, 'ML', 'Bet365')
+    expect(out.every((r: unknown[]) => r.length === 6)).toBe(true)
   })
   it('ODDS reports API errors as text, never throws', () => {
     const out = load({ settings: JSON.stringify({ apiKey: 'k' }) }, { error: 'Event not found' }, 404).ODDS(1)
