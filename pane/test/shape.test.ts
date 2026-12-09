@@ -8,6 +8,7 @@ import dropping from './fixtures/dropping.json'
 import movements from './fixtures/movements.json'
 import settlements from './fixtures/settlements.json'
 import closing from './fixtures/closing.json'
+import exchange from './fixtures/odds-exchange.json'
 import {
   eventsTable, oddsTable, marketOddsTable, onlyMarket, bestPricesFromOdds, bestPricesFromSummary, bestPricesTable, arbsTable, valueBetsTable,
   droppingTable, movementsTable, settlementsTable, genericTable, toCsv, aiPrompt, sheetName, type Table,
@@ -44,6 +45,35 @@ describe('oddsTable', () => {
     const i = col(t)
     expect(new Set(t.rows.map((r) => r[i.event_id])).size).toBe(a(closing).length)
     expect(rect(t)).toBe(true)
+  })
+})
+
+describe('exchange and prediction-market odds', () => {
+  const selections = (t: Table) => new Set(t.rows.map((r) => r[col(t).selection]))
+
+  it('keeps lay prices, depth and order books out of the selections', () => {
+    const t = oddsTable(a(exchange), 'src')
+    for (const s of selections(t)) expect(s).not.toMatch(/^(lay|depth)[A-Z0-9]|^orderBook$/)
+    expect(rect(t)).toBe(true)
+  })
+  it('shows lay, depth and lay_depth next to the back price', () => {
+    const t = oddsTable(a(exchange), 'src')
+    const i = col(t)
+    expect(t.headers.slice(i.odds, i.odds + 4)).toEqual(['odds', 'lay', 'depth', 'lay_depth'])
+    const row = (book: string, market: string, sel: string) => t.rows.find((r) => r[i.bookmaker] === book && r[i.market] === market && r[i.selection] === sel)!
+    expect(row('Polymarket', 'ML', 'home').slice(i.odds, i.odds + 4)).toEqual([2.778, 2.857, 7818, 14387])
+    expect(row('Kalshi', 'ML', 'draw').slice(i.odds, i.odds + 4)).toEqual([3.85, 4, 25855, 7013])
+    expect(row('Betfair Exchange', 'Double Chance', 'X2').slice(i.odds, i.odds + 4)).toEqual([1.55, 1.57, 747.89, 7349.3])
+    expect(row('Betfair Exchange', 'Half Time / Full Time', 'odds').slice(i.odds, i.odds + 4)).toEqual([4.3, 4.4, 9.84, 149.25])
+    expect(row('Bet365', 'ML', 'home').slice(i.odds, i.odds + 4)).toEqual([2.625, null, null, null])
+  })
+  it('leaves sportsbook-only tables unchanged', () => {
+    expect(oddsTable(a(odds), 'src').headers).not.toContain('lay')
+  })
+  it('best prices use back prices only', () => {
+    const b = bestPricesFromOdds(a(exchange))
+    expect(b.every((p) => !/^(lay|depth)|^orderBook$/.test(p.selection))).toBe(true)
+    expect(b.find((p) => p.market === 'ML' && p.selection === 'home')).toMatchObject({ best: 2.78, bookmakers: ['Betfair Exchange'], books: 4 })
   })
 })
 

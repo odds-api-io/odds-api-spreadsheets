@@ -1,0 +1,890 @@
+{
+  "id": 74166068,
+  "home": "Real Betis Seville",
+  "away": "Como 1907",
+  "homeId": 2816,
+  "awayId": 2704,
+  "date": "2026-12-09T17:45:00Z",
+  "status": "pending",
+  "sport": {
+    "name": "Football",
+    "slug": "football"
+  },
+  "league": {
+    "name": "International Clubs - UEFA Champions League",
+    "slug": "international-clubs-uefa-champions-league"
+  },
+  "urls": {
+    "Betfair Exchange": "https://www.betfair.com/exchange/plus/en/e/e/e-e-36364343",
+    "Kalshi": "https://kalshi.com/markets/kxuclgame/uefa-champions-league-game/kxuclgame-26dec09rbbcom",
+    "Polymarket": "https://polymarket.com/event/ucl-bet-com-2026-12-09"
+  },
+  "bookmakers": {
+    "Betfair Exchange": [
+      {
+        "name": "ML",
+        "updatedAt": "2026-12-09T11:51:57.207Z",
+        "odds": [
+          {
+            "home": "2.78",
+            "draw": "3.90",
+            "away": "2.58",
+            "layHome": "2.80",
+            "layAway": "2.60",
+            "layDraw": "3.95",
+            "depthHome": "478.65",
+            "depthAway": "488.5",
+            "depthDraw": "1971.56",
+            "depthLayHome": "197.77",
+            "depthLayAway": "706.03",
+            "depthLayDraw": "2075.76",
+            "orderBook": {
+              "marketMatched": 113480.72,
+              "home": {
+                "back": [
+                  {
+                    "price": 2.78,
+                    "size": 478.65
+                  },
+                  {
+                    "price": 2.76,
+                    "size": 1769.94
+                  },
+                  {
+                    "price": 2.74,
+                    "size": 3468.43
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 2.8,
+                    "size": 197.77
+                  },
+                  {
+                    "price": 2.82,
+                    "size": 4709.72
+                  },
+                  {
+                    "price": 2.84,
+                    "size": 6476.17
+                  }
+                ],
+                "lastTraded": 2.78,
+                "matched": 48699.53
+              },
+              "away": {
+                "back": [
+                  {
+                    "price": 2.58,
+                    "size": 488.5
+                  },
+                  {
+                    "price": 2.56,
+                    "size": 1499.94
+                  },
+                  {
+                    "price": 2.54,
+                    "size": 9102.94
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 2.6,
+                    "size": 706.03
+                  },
+                  {
+                    "price": 2.62,
+                    "size": 2452.66
+                  },
+                  {
+                    "price": 2.64,
+                    "size": 7124.42
+                  }
+                ],
+                "lastTraded": 2.58,
+                "matched": 48192.52
+              },
+              "draw": {
+                "back": [
+                  {
+                    "price": 3.9,
+                    "size": 1971.56
+                  },
+                  {
+                    "price": 3.85,
+                    "size": 5977.79
+                  },
+                  {
+                    "price": 3.8,
+                    "size": 1332.49
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 3.95,
+                    "size": 2075.76
+                  },
+                  {
+                    "price": 4,
+                    "size": 4819.58
+                  },
+                  {
+                    "price": 4.1,
+                    "size": 12178.14
+                  }
+                ],
+                "lastTraded": 3.95,
+                "matched": 16588.66
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Double Chance",
+        "updatedAt": "2026-12-09T12:05:15.337Z",
+        "odds": [
+          {
+            "layHome": "1.64",
+            "layAway": "1.57",
+            "layDraw": "1.35",
+            "depthHome": "1504.34",
+            "depthAway": "747.89",
+            "depthDraw": "21023.83",
+            "depthLayHome": "1229.98",
+            "depthLayAway": "7349.3",
+            "depthLayDraw": "6608.58",
+            "1X": "1.62",
+            "12": "1.33",
+            "X2": "1.55",
+            "orderBook": {
+              "marketMatched": 1158.79,
+              "home": {
+                "back": [
+                  {
+                    "price": 1.62,
+                    "size": 1504.34
+                  },
+                  {
+                    "price": 1.61,
+                    "size": 13409.12
+                  },
+                  {
+                    "price": 1.6,
+                    "size": 19934
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 1.64,
+                    "size": 1229.98
+                  },
+                  {
+                    "price": 1.65,
+                    "size": 15372.77
+                  },
+                  {
+                    "price": 1.66,
+                    "size": 4880.21
+                  }
+                ],
+                "lastTraded": 1.62,
+                "matched": 367.64
+              },
+              "away": {
+                "back": [
+                  {
+                    "price": 1.55,
+                    "size": 747.89
+                  },
+                  {
+                    "price": 1.54,
+                    "size": 18132.8
+                  },
+                  {
+                    "price": 1.53,
+                    "size": 15743.87
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 1.57,
+                    "size": 7349.3
+                  },
+                  {
+                    "price": 1.58,
+                    "size": 12173.21
+                  },
+                  {
+                    "price": 1.59,
+                    "size": 11887.3
+                  }
+                ],
+                "lastTraded": 1.56,
+                "matched": 591.66
+              },
+              "draw": {
+                "back": [
+                  {
+                    "price": 1.33,
+                    "size": 21023.83
+                  },
+                  {
+                    "price": 1.32,
+                    "size": 39305.81
+                  },
+                  {
+                    "price": 1.31,
+                    "size": 15438.92
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 1.35,
+                    "size": 6608.58
+                  },
+                  {
+                    "price": 1.36,
+                    "size": 20565.47
+                  },
+                  {
+                    "price": 1.37,
+                    "size": 10515.2
+                  }
+                ],
+                "lastTraded": 1.34,
+                "matched": 199.48
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Totals",
+        "updatedAt": "2026-12-09T12:05:15.337Z",
+        "odds": [
+          {
+            "hdp": 0.5,
+            "over": "1.03",
+            "under": "24.00",
+            "layOver": "1.05",
+            "layUnder": "27.00",
+            "depthOver": "24884.52",
+            "depthUnder": "24.43",
+            "depthLayOver": "11733.95",
+            "depthLayUnder": "106.57",
+            "orderBook": {
+              "marketMatched": 5838.85,
+              "over": {
+                "back": [
+                  {
+                    "price": 1.03,
+                    "size": 24884.52
+                  },
+                  {
+                    "price": 1.02,
+                    "size": 21412.29
+                  },
+                  {
+                    "price": 1.01,
+                    "size": 10
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 1.05,
+                    "size": 11733.95
+                  },
+                  {
+                    "price": 1.06,
+                    "size": 4706.29
+                  },
+                  {
+                    "price": 1.07,
+                    "size": 279.84
+                  }
+                ],
+                "lastTraded": 1.04,
+                "matched": 1312.73
+              },
+              "under": {
+                "back": [
+                  {
+                    "price": 24,
+                    "size": 24.43
+                  },
+                  {
+                    "price": 23,
+                    "size": 111.48
+                  },
+                  {
+                    "price": 22,
+                    "size": 27
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 27,
+                    "size": 106.57
+                  },
+                  {
+                    "price": 28,
+                    "size": 6.73
+                  },
+                  {
+                    "price": 29,
+                    "size": 10.24
+                  }
+                ],
+                "lastTraded": 25,
+                "matched": 12.62
+              }
+            }
+          },
+          {
+            "hdp": 0.75,
+            "over": "1.04",
+            "under": "10.77",
+            "layOver": "1.11",
+            "layUnder": "25.45",
+            "depthOver": "2822.3",
+            "depthUnder": "3.1",
+            "depthLayOver": "58.23",
+            "depthLayUnder": "78.74",
+            "orderBook": {
+              "marketMatched": 5838.85,
+              "over": {
+                "back": [
+                  {
+                    "price": 1.04,
+                    "size": 2822.3
+                  },
+                  {
+                    "price": 1.03,
+                    "size": 22654.51
+                  },
+                  {
+                    "price": 1.02,
+                    "size": 21426.54
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 1.11,
+                    "size": 58.23
+                  },
+                  {
+                    "price": 1.12,
+                    "size": 58.87
+                  },
+                  {
+                    "price": 1.19,
+                    "size": 59.16
+                  }
+                ]
+              },
+              "under": {
+                "back": [
+                  {
+                    "price": 10.77,
+                    "size": 3.1
+                  },
+                  {
+                    "price": 10.62,
+                    "size": 2.94
+                  },
+                  {
+                    "price": 9.47,
+                    "size": 6.96
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 25.45,
+                    "size": 78.74
+                  },
+                  {
+                    "price": 25.46,
+                    "size": 36.58
+                  },
+                  {
+                    "price": 26.38,
+                    "size": 7.28
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "hdp": 1,
+            "over": "1.04",
+            "under": "10.42",
+            "layOver": "1.11",
+            "layUnder": "23.89",
+            "depthOver": "3373.66",
+            "depthUnder": "3.54",
+            "depthLayOver": "61.44",
+            "depthLayUnder": "39.37",
+            "orderBook": {
+              "marketMatched": 5838.85,
+              "over": {
+                "back": [
+                  {
+                    "price": 1.04,
+                    "size": 3373.66
+                  },
+                  {
+                    "price": 1.03,
+                    "size": 22771.15
+                  },
+                  {
+                    "price": 1.02,
+                    "size": 21500.87
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 1.11,
+                    "size": 61.44
+                  },
+                  {
+                    "price": 1.13,
+                    "size": 61.98
+                  },
+                  {
+                    "price": 1.19,
+                    "size": 59.16
+                  }
+                ]
+              },
+              "under": {
+                "back": [
+                  {
+                    "price": 10.42,
+                    "size": 3.54
+                  },
+                  {
+                    "price": 10.29,
+                    "size": 3.04
+                  },
+                  {
+                    "price": 9.23,
+                    "size": 7.59
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 23.89,
+                    "size": 39.37
+                  },
+                  {
+                    "price": 23.91,
+                    "size": 86.26
+                  },
+                  {
+                    "price": 24.76,
+                    "size": 7.93
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Both Teams To Score",
+        "updatedAt": "2026-12-09T12:01:33.746Z",
+        "odds": [
+          {
+            "yes": "1.50",
+            "no": "2.96",
+            "layYes": "1.51",
+            "layNo": "3.00",
+            "depthOver": "5",
+            "depthUnder": "171.82",
+            "depthLayOver": "317.22",
+            "depthLayUnder": "2.5",
+            "depthYes": "5",
+            "depthNo": "171.82",
+            "depthLayYes": "317.22",
+            "depthLayNo": "2.5",
+            "orderBook": {
+              "marketMatched": 4461.12,
+              "yes": {
+                "back": [
+                  {
+                    "price": 1.5,
+                    "size": 5
+                  },
+                  {
+                    "price": 1.49,
+                    "size": 2586.87
+                  },
+                  {
+                    "price": 1.48,
+                    "size": 2626.91
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 1.51,
+                    "size": 317.22
+                  },
+                  {
+                    "price": 1.52,
+                    "size": 160.88
+                  },
+                  {
+                    "price": 1.53,
+                    "size": 3979.99
+                  }
+                ],
+                "lastTraded": 1.51,
+                "matched": 3903.1
+              },
+              "no": {
+                "back": [
+                  {
+                    "price": 2.96,
+                    "size": 171.82
+                  },
+                  {
+                    "price": 2.94,
+                    "size": 57.77
+                  },
+                  {
+                    "price": 2.92,
+                    "size": 912.11
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 3,
+                    "size": 2.5
+                  },
+                  {
+                    "price": 3.05,
+                    "size": 2537.96
+                  },
+                  {
+                    "price": 3.1,
+                    "size": 1.48
+                  }
+                ],
+                "lastTraded": 2.98,
+                "matched": 558.02
+              }
+            }
+          }
+        ]
+      },
+      {
+        "name": "Half Time / Full Time",
+        "updatedAt": "2026-12-09T12:05:15.337Z",
+        "odds": [
+          {
+            "label": "Away / Away",
+            "layHome": "4.40",
+            "depthHome": "9.84",
+            "depthLayHome": "149.25",
+            "odds": "4.30",
+            "orderBook": {
+              "marketMatched": 1053.77,
+              "home": {
+                "back": [
+                  {
+                    "price": 4.3,
+                    "size": 9.84
+                  },
+                  {
+                    "price": 4.2,
+                    "size": 16.84
+                  },
+                  {
+                    "price": 4.1,
+                    "size": 19.49
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 4.4,
+                    "size": 149.25
+                  },
+                  {
+                    "price": 4.5,
+                    "size": 6.92
+                  },
+                  {
+                    "price": 4.6,
+                    "size": 1
+                  }
+                ],
+                "lastTraded": 4.4,
+                "matched": 27.04
+              }
+            }
+          },
+          {
+            "label": "Away / Draw",
+            "layHome": "16.50",
+            "depthHome": "13.78",
+            "depthLayHome": "12.77",
+            "odds": "15.50",
+            "orderBook": {
+              "marketMatched": 1053.77,
+              "home": {
+                "back": [
+                  {
+                    "price": 15.5,
+                    "size": 13.78
+                  },
+                  {
+                    "price": 15,
+                    "size": 9.04
+                  },
+                  {
+                    "price": 14.5,
+                    "size": 8.11
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 16.5,
+                    "size": 12.77
+                  },
+                  {
+                    "price": 17,
+                    "size": 11.67
+                  },
+                  {
+                    "price": 17.5,
+                    "size": 38.02
+                  }
+                ],
+                "lastTraded": 16,
+                "matched": 72.49
+              }
+            }
+          },
+          {
+            "label": "Away / Home",
+            "layHome": "32.00",
+            "depthHome": "6.9",
+            "depthLayHome": "5.5",
+            "odds": "30.00",
+            "orderBook": {
+              "marketMatched": 1035.69,
+              "home": {
+                "back": [
+                  {
+                    "price": 30,
+                    "size": 6.9
+                  },
+                  {
+                    "price": 29,
+                    "size": 31.61
+                  },
+                  {
+                    "price": 28,
+                    "size": 197.39
+                  }
+                ],
+                "lay": [
+                  {
+                    "price": 32,
+                    "size": 5.5
+                  },
+                  {
+                    "price": 34,
+                    "size": 1
+                  },
+                  {
+                    "price": 36,
+                    "size": 8.18
+                  }
+                ],
+                "lastTraded": 30,
+                "matched": 196.89
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "Polymarket": [
+      {
+        "name": "ML",
+        "updatedAt": "2026-12-09T12:02:46.529Z",
+        "odds": [
+          {
+            "home": "2.778",
+            "draw": "3.846",
+            "away": "2.564",
+            "layHome": "2.857",
+            "layAway": "2.632",
+            "layDraw": "4.00",
+            "depthHome": "7818",
+            "depthAway": "12426",
+            "depthDraw": "8280",
+            "depthLayHome": "14387",
+            "depthLayAway": "20764",
+            "depthLayDraw": "8510"
+          }
+        ]
+      },
+      {
+        "name": "Totals",
+        "updatedAt": "2026-12-09T12:05:21.469Z",
+        "odds": [
+          {
+            "hdp": 0.5,
+            "over": "1.041",
+            "under": "25.00",
+            "layOver": "1.042",
+            "layUnder": "25.641",
+            "depthOver": "7404",
+            "depthUnder": "90",
+            "depthLayOver": "2172",
+            "depthLayUnder": "300"
+          },
+          {
+            "hdp": 1.5,
+            "over": "1.176",
+            "under": "6.25",
+            "layOver": "1.19",
+            "layUnder": "6.667",
+            "depthOver": "7408",
+            "depthUnder": "1780",
+            "depthLayOver": "9345",
+            "depthLayUnder": "1307"
+          },
+          {
+            "hdp": 2.5,
+            "over": "1.563",
+            "under": "2.703",
+            "layOver": "1.587",
+            "layUnder": "2.778",
+            "depthOver": "1470",
+            "depthUnder": "10884",
+            "depthLayOver": "18531",
+            "depthLayUnder": "827"
+          }
+        ]
+      },
+      {
+        "name": "Both Teams To Score",
+        "updatedAt": "2026-12-09T12:02:46.529Z",
+        "odds": [
+          {
+            "yes": "1.493",
+            "no": "2.941",
+            "layYes": "1.515",
+            "layNo": "3.03",
+            "depthOver": "5988",
+            "depthUnder": "4742",
+            "depthLayOver": "9206",
+            "depthLayUnder": "2949",
+            "depthYes": "5988",
+            "depthNo": "4742",
+            "depthLayYes": "9206",
+            "depthLayNo": "2949"
+          }
+        ]
+      }
+    ],
+    "Kalshi": [
+      {
+        "name": "ML",
+        "updatedAt": "2026-12-09T11:28:58.984Z",
+        "odds": [
+          {
+            "home": "2.70",
+            "draw": "3.85",
+            "away": "2.56",
+            "layHome": "2.78",
+            "layAway": "2.63",
+            "layDraw": "4.00",
+            "depthHome": "97010",
+            "depthAway": "39098",
+            "depthDraw": "25855",
+            "depthLayHome": "1487",
+            "depthLayAway": "1276",
+            "depthLayDraw": "7013"
+          }
+        ]
+      },
+      {
+        "name": "Totals",
+        "updatedAt": "2026-12-09T11:47:47.863Z",
+        "odds": [
+          {
+            "hdp": 0.5,
+            "over": "1.03",
+            "under": "25.00",
+            "layOver": "1.04",
+            "layUnder": "33.33",
+            "depthOver": "60118",
+            "depthUnder": "188",
+            "depthLayOver": "4520",
+            "depthLayUnder": "1859"
+          },
+          {
+            "hdp": 1.5,
+            "over": "1.18",
+            "under": "6.25",
+            "layOver": "1.19",
+            "layUnder": "6.67",
+            "depthOver": "16211",
+            "depthUnder": "2726",
+            "depthLayOver": "14313",
+            "depthLayUnder": "2861"
+          },
+          {
+            "hdp": 2.5,
+            "over": "1.56",
+            "under": "2.70",
+            "layOver": "1.59",
+            "layUnder": "2.78",
+            "depthOver": "4001",
+            "depthUnder": "12497",
+            "depthLayOver": "21279",
+            "depthLayUnder": "2250"
+          }
+        ]
+      },
+      {
+        "name": "Both Teams To Score",
+        "updatedAt": "2026-12-09T11:47:47.863Z",
+        "odds": [
+          {
+            "yes": "1.49",
+            "no": "2.94",
+            "layYes": "1.52",
+            "layNo": "3.03",
+            "depthOver": "11038",
+            "depthUnder": "7863",
+            "depthLayOver": "15264",
+            "depthLayUnder": "5437",
+            "depthYes": "11038",
+            "depthNo": "7863",
+            "depthLayYes": "15264",
+            "depthLayNo": "5437"
+          }
+        ]
+      }
+    ],
+    "Bet365": [
+      {
+        "name": "ML",
+        "updatedAt": "2026-12-09T11:01:54.187Z",
+        "odds": [
+          {
+            "home": "2.625",
+            "draw": "3.800",
+            "away": "2.450"
+          }
+        ]
+      }
+    ]
+  }
+}

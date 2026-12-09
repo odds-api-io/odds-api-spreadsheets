@@ -1,7 +1,19 @@
-import { build, num, sheetName, type Cell, type Table } from './table'
-import type { ApiEvent, ApiOdds, ApiSummary } from './types'
+import { build, num, sheetName, type Cell, type Col, type Table } from './table'
+import type { ApiEvent, ApiOdds, ApiSummary, OddsLine } from './types'
 
-const NOT_SELECTIONS = new Set(['hdp', 'label', 'max'])
+const LINE_FIELDS = new Set(['hdp', 'label', 'max', 'limits', 'orderBook'])
+const EXCHANGE_FIELD = /^(lay|depth)[A-Z0-9]/
+const isSelection = (key: string) => !LINE_FIELDS.has(key) && !EXCHANGE_FIELD.test(key)
+
+// Exchanges key Double Chance and label markets (correct score, HT/FT) lay/depth by position, not by selection name.
+const EXCHANGE_SIDE: Record<string, string> = { '1X': 'Home', '12': 'Draw', X2: 'Away', odds: 'Home' }
+
+function exchangeField(line: OddsLine, prefix: string, selection: string): number | null {
+  const named = num(line[prefix + selection.charAt(0).toUpperCase() + selection.slice(1)])
+  if (named !== null) return named
+  const side = EXCHANGE_SIDE[selection]
+  return side ? num(line[prefix + side]) : null
+}
 
 export interface OddsRow {
   event: ApiOdds
@@ -10,6 +22,9 @@ export interface OddsRow {
   line: number | string | null
   selection: string
   odds: number
+  lay: number | null
+  depth: number | null
+  layDepth: number | null
   updatedAt?: string
 }
 
@@ -20,10 +35,21 @@ export function oddsRows(o: ApiOdds): OddsRow[] {
       for (const line of m.odds ?? []) {
         const l = num(line.hdp) ?? (line.label as string | undefined) ?? null
         for (const [selection, v] of Object.entries(line)) {
-          if (NOT_SELECTIONS.has(selection)) continue
+          if (!isSelection(selection)) continue
           const odds = num(v)
           if (odds === null) continue
-          out.push({ event: o, bookmaker, market: m.name, line: l, selection, odds, updatedAt: m.updatedAt })
+          out.push({
+            event: o,
+            bookmaker,
+            market: m.name,
+            line: l,
+            selection,
+            odds,
+            lay: exchangeField(line, 'lay', selection),
+            depth: exchangeField(line, 'depth', selection),
+            layDepth: exchangeField(line, 'depthLay', selection),
+            updatedAt: m.updatedAt,
+          })
         }
       }
     }
@@ -35,6 +61,7 @@ export function oddsTable(input: ApiOdds | ApiOdds[], source: string, name?: str
   const list = Array.isArray(input) ? input : [input]
   const rows = list.flatMap(oddsRows)
   const first = list[0]
+  const exchange = rows.some((r) => r.lay !== null || r.depth !== null || r.layDepth !== null)
   return build(name ?? (list.length === 1 && first ? `Odds ${first.home} v ${first.away}` : 'Odds'), rows, [
     ['event_id', 'id', (r) => r.event.id],
     ['date', 'datetime', (r) => r.event.date],
@@ -46,9 +73,19 @@ export function oddsTable(input: ApiOdds | ApiOdds[], source: string, name?: str
     ['line', 'number', (r) => r.line],
     ['selection', 'text', (r) => r.selection],
     ['odds', 'odds', (r) => r.odds],
+    ...(exchange
+      ? ([
+          ['lay', 'odds', (r) => r.lay],
+          ['depth', 'number', (r) => r.depth],
+          ['lay_depth', 'number', (r) => r.layDepth],
+        ] satisfies Col<OddsRow>[])
+      : []),
     ['updated_at', 'datetime', (r) => r.updatedAt],
     ['bookmaker_url', 'url', (r) => r.event.urls?.[r.bookmaker]],
-  ], source, ['One row per bookmaker, market line and selection. Odds are decimal.'])
+  ], source, [
+    'One row per bookmaker, market line and selection. Odds are decimal.',
+    ...(exchange ? ['Exchanges and prediction markets: odds is the back price, lay the lay price, depth and lay_depth the stake available at each.'] : []),
+  ])
 }
 
 export interface BestPrice {

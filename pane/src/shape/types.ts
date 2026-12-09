@@ -10,7 +10,7 @@ export interface ApiEvent {
   bookmakerCount?: number
 }
 
-export type OddsLine = Record<string, string | number | null | undefined>
+export type OddsLine = Record<string, unknown>
 export interface ApiMarket {
   name: string
   updatedAt?: string
