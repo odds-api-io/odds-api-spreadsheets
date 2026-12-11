@@ -70,3 +70,5 @@ Changes to OAuth scopes or the store listing need a new Marketplace review; code
 ## License
 
 MIT
+
+Odds-API.io is an independent data service, not affiliated with, endorsed or sponsored by any bookmaker. Bookmaker names identify the source of the prices and belong to their owners.
