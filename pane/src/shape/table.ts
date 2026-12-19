@@ -6,6 +6,7 @@ export interface Table {
   headers: string[]
   types: ColType[]
   rows: Cell[][]
+  cellTypes?: (ColType | null)[][]
   notes: string[]
   source: string
 }

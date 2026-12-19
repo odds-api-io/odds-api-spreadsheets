@@ -36,6 +36,14 @@ describe('SheetsHost', () => {
     expect(progress).toEqual([5000, 10000, 11000])
     expect(res).toEqual({ sheet: 'T', rows: 11000 })
   })
+  it('sends cell types with the rows they belong to', async () => {
+    const calls: any[] = []
+    const t = { ...table(5001), cellTypes: Array.from({ length: 5001 }, (_, i) => [i === 5000 ? 'id' : null]) } as Table
+    await new SheetsHost(fakeRun(calls)).writeTable(t, 'replace')
+    const chunks = calls.filter((c) => c.fn === 'writeChunk').map((c) => c.arg)
+    expect(chunks.map((c) => c.cellTypes.length)).toEqual([5000, 1])
+    expect(chunks[1].cellTypes).toEqual([['id']])
+  })
   it('writes a header-only table in one call', async () => {
     const calls: any[] = []
     await new SheetsHost(fakeRun(calls)).writeTable(table(0), 'replace')
