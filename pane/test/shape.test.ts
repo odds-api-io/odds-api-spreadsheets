@@ -163,6 +163,30 @@ describe('generic and export', () => {
   it('turns a plain object into key/value rows', () => {
     expect(genericTable({ x: 1, y: { z: 2 } }, 'K', 's').rows).toEqual([['x', 1], ['y.z', 2]])
   })
+  it('types numeric id columns as id and leaves other numbers alone', () => {
+    const t = genericTable(
+      [
+        { id: 312345678901234, homeId: 899999999999999, away_id: 300000000000000, league: { id: 312345678901234 }, odds: 1.95, paid: 3 },
+        { id: 899999999999999, homeId: 300000000000000, away_id: 312345678901234, league: { id: 899999999999999 }, odds: 2.1, paid: 4 },
+      ],
+      'G',
+      's',
+    )
+    expect(t.headers).toEqual(['id', 'homeId', 'away_id', 'league.id', 'odds', 'paid'])
+    expect(t.types).toEqual(['id', 'id', 'id', 'id', 'number', 'number'])
+    expect(t.rows[0][0]).toBe(312345678901234)
+  })
+  it('keeps string ids as text', () => {
+    expect(genericTable([{ eventId: 'abc' }], 'G', 's').types).toEqual(['text'])
+  })
+  it('marks id cells in a single object view', () => {
+    const t = genericTable({ id: 312345678901234, name: 'Arsenal', sport: { id: 300000000000000 }, rating: 1.5, eventId: 899999999999999 }, 'P', 's')
+    expect(t.rows).toEqual([['id', 312345678901234], ['name', 'Arsenal'], ['sport.id', 300000000000000], ['rating', 1.5], ['eventId', 899999999999999]])
+    expect(t.cellTypes).toEqual([[null, 'id'], [null, null], [null, 'id'], [null, null], [null, 'id']])
+  })
+  it('a single object without ids has no cell types', () => {
+    expect(genericTable({ x: 1 }, 'K', 's').cellTypes).toBeUndefined()
+  })
   it('csv escapes quotes and commas', () => {
     expect(toCsv(genericTable([{ a: 'x,"y"' }], 'G', 's'))).toBe('a\n"x,""y"""')
   })

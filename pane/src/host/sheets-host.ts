@@ -45,9 +45,10 @@ export class SheetsHost implements Host {
     let offset = 0
     do {
       const rows = t.rows.slice(offset, offset + CHUNK_ROWS)
+      const cellTypes = t.cellTypes?.slice(offset, offset + CHUNK_ROWS)
       const first = offset === 0
       const last = offset + CHUNK_ROWS >= total
-      const res = await this.call<{ sheet: string; nextRow: number }>('writeChunk', { ...base, rows, first, last, startRow, sheet })
+      const res = await this.call<{ sheet: string; nextRow: number }>('writeChunk', { ...base, rows, cellTypes, first, last, startRow, sheet })
       sheet = res.sheet
       startRow = res.nextRow
       offset += rows.length

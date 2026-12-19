@@ -14,7 +14,7 @@ type Props = Record<string, string>
 function fakeRange(sheet: any, row: number, col: number, rows = 1, cols = 1) {
   return {
     setValues: (v: unknown[][]) => sheet.writes.push({ row, col, v }),
-    setNumberFormat: (f: string) => sheet.formats.push({ col, f }),
+    setNumberFormat: (f: string) => sheet.formats.push({ row, col, rows, f }),
     setFontWeight: () => {},
     createFilter: () => (sheet.filter = { row, col, rows, cols, remove: () => (sheet.filter = null) }),
     getFilter: () => sheet.filter ?? null,
@@ -169,6 +169,25 @@ describe('writeChunk', () => {
     ctx.writeChunk(JSON.stringify({ ...t, rows: [], mode: 'replace', first: true, last: true }))
     const r = ctx.writeChunk(JSON.stringify({ ...t, rows: [['z', 1, null]], mode: 'new', first: true, last: true }))
     expect(r.sheet).toBe('Odds X (2)')
+  })
+  it('formats id columns as whole numbers and leaves number columns alone', () => {
+    const ctx = load()
+    const ids = [312345678901234, 899999999999999, 300000000000000]
+    const p = { name: 'P', headers: ['id', 'homeId', 'score'], types: ['id', 'id', 'number'], notes: [] }
+    ctx.writeChunk(JSON.stringify({ ...p, rows: ids.map((id) => [id, id, 2]), mode: 'replace', first: true, last: true }))
+    const s = ctx.sheets['P']
+    expect(s.writes.find((w: any) => w.row === 2).v.map((r: unknown[]) => r[0])).toEqual(ids)
+    expect(s.formats.filter((f: any) => f.col === 1 || f.col === 2).map((f: any) => f.f)).toEqual(['0', '0'])
+    expect(s.formats.find((f: any) => f.col === 3).f).toBe('0.##')
+  })
+  it('formats id cells of a key/value table one by one', () => {
+    const ctx = load()
+    const p = { name: 'KV', headers: ['key', 'value'], types: ['text', 'text'], notes: [] }
+    const rows = [['id', 312345678901234], ['rating', 1.5], ['eventId', 899999999999999], ['sport.id', 300000000000000]]
+    const cellTypes = [[null, 'id'], [null, null], [null, 'id'], [null, 'id']]
+    ctx.writeChunk(JSON.stringify({ ...p, rows: rows.slice(0, 2), cellTypes: cellTypes.slice(0, 2), mode: 'replace', first: true, last: false }))
+    ctx.writeChunk(JSON.stringify({ ...p, rows: rows.slice(2), cellTypes: cellTypes.slice(2), mode: 'replace', first: false, last: true, startRow: 4, sheet: 'KV' }))
+    expect(ctx.sheets['KV'].formats).toEqual([{ row: 2, col: 2, rows: 1, f: '0' }, { row: 4, col: 2, rows: 1, f: '0' }, { row: 5, col: 2, rows: 1, f: '0' }])
   })
   it('converts datetime strings to Date objects', () => {
     const ctx = load()

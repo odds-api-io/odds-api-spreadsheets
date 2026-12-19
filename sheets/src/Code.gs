@@ -79,7 +79,7 @@ function toCell_(value, type) {
 
 /**
  * Writes one chunk of a table. The pane sends rows in chunks so large tables never hit the execution limit.
- * Payload: {name, headers, types, notes, rows, mode: replace|append|new, first, last, startRow?, sheet?, total?}
+ * Payload: {name, headers, types, cellTypes?, notes, rows, mode: replace|append|new, first, last, startRow?, sheet?, total?}
  */
 function lastDataRow_(sheet) {
   var last = sheet.getLastRow();
@@ -119,11 +119,20 @@ function writeChunk(json) {
       });
     });
     sheet.getRange(startRow, 1, values.length, p.headers.length).setValues(values);
+    formatCells_(sheet, startRow, p.cellTypes);
   }
   var nextRow = startRow + p.rows.length;
 
   if (p.last) finishTable_(ss, sheet, p, nextRow - 1);
   return { sheet: sheet.getName(), nextRow: nextRow, rows: nextRow - 2 };
+}
+
+function formatCells_(sheet, startRow, cellTypes) {
+  (cellTypes || []).forEach(function (row, r) {
+    (row || []).forEach(function (type, c) {
+      if (NUMBER_FORMATS[type]) sheet.getRange(startRow + r, c + 1).setNumberFormat(NUMBER_FORMATS[type]);
+    });
+  });
 }
 
 function finishTable_(ss, sheet, p, lastRow) {
